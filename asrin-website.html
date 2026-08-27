@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asrin — Technology Studio for Web, Mobile & Cloud Solutions</title>
+<meta name="description" content="Asrin builds custom web apps, mobile apps, software, servers and cloud infrastructure for startups and businesses. Founded by Aravind Kumar V.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-void:#05070e;
+    --bg-navy:#0a0e1c;
+    --bg-navy-2:#0f1428;
+    --bg-navy-3:#141b36;
+    --text-primary:#eaf0ff;
+    --text-muted:#8e98b8;
+    --text-faint:#5b6486;
+    --blue:#3e7cff;
+    --blue-soft:#6fa1ff;
+    --purple:#9b5cff;
+    --purple-soft:#c084ff;
+    --glass-bg:rgba(255,255,255,0.035);
+    --glass-bg-hover:rgba(255,255,255,0.06);
+    --glass-border:rgba(255,255,255,0.09);
+    --glass-border-hover:rgba(255,255,255,0.18);
+    --grad:linear-gradient(135deg,var(--blue) 0%,var(--purple) 100%);
+    --grad-soft:linear-gradient(135deg,var(--blue-soft) 0%,var(--purple-soft) 100%);
+    --radius:16px;
+    --radius-sm:10px;
+    --maxw:1180px;
+    --nav-h:76px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg-void);
+    color:var(--text-primary);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk',sans-serif;
+    margin:0;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:#fff;
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;margin:0;padding:0;}
+  button{font-family:inherit;cursor:pointer;}
+  img,svg{display:block;max-width:100%;}
+
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+    outline:2px solid var(--blue-soft);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  ::selection{background:rgba(155,92,255,0.35);color:#fff;}
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--blue-soft);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1px;
+    background:var(--grad);
+    display:inline-block;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:15px 30px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:15px;
+    border:1px solid transparent;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--grad);
+    color:#fff;
+    box-shadow:0 8px 30px -8px rgba(107,90,255,0.55);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px -6px rgba(107,90,255,0.7);}
+  .btn-ghost{
+    background:rgba(255,255,255,0.02);
+    border-color:var(--glass-border);
+    color:var(--text-primary);
+  }
+  .btn-ghost:hover{border-color:var(--glass-border-hover);background:rgba(255,255,255,0.05);transform:translateY(-2px);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    height:var(--nav-h);
+    z-index:1000;
+    display:flex;align-items:center;
+    background:rgba(5,7,14,0.4);
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    transition:background .3s ease, border-color .3s ease;
+  }
+  header.scrolled{background:rgba(5,7,14,0.78);border-bottom-color:rgba(255,255,255,0.09);}
+  .nav-inner{
+    width:100%;
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:22px;
+    display:flex;
+    flex-direction:column;
+    line-height:1;
+  }
+  .logo span.mark{
+    background:var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .logo span.tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:9.5px;
+    letter-spacing:0.2em;
+    color:var(--text-faint);
+    margin-top:3px;
+    text-transform:uppercase;
+  }
+  nav.links{display:flex;align-items:center;gap:34px;}
+  nav.links a{
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--text-muted);
+    position:relative;
+    padding:6px 0;
+    transition:color .2s ease;
+  }
+  nav.links a::after{
+    content:"";
+    position:absolute;left:0;bottom:0;
+    width:0;height:1px;
+    background:var(--grad);
+    transition:width .25s ease;
+  }
+  nav.links a:hover{color:#fff;}
+  nav.links a:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:18px;}
+  .nav-cta .btn{padding:11px 22px;font-size:13.5px;}
+
+  .burger{
+    display:none;
+    width:38px;height:38px;
+    border:1px solid var(--glass-border);
+    border-radius:8px;
+    background:rgba(255,255,255,0.03);
+    align-items:center;justify-content:center;
+    flex-direction:column;gap:5px;
+  }
+  .burger span{width:16px;height:1.5px;background:#fff;display:block;transition:transform .25s ease, opacity .25s ease;}
+  .burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+  .mobile-menu{
+    position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;
+    background:rgba(6,9,18,0.98);
+    backdrop-filter:blur(20px);
+    z-index:999;
+    transform:translateY(-8px);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    display:flex;flex-direction:column;
+    padding:36px 24px;
+    gap:6px;
+  }
+  .mobile-menu.open{opacity:1;transform:translateY(0);pointer-events:auto;}
+  .mobile-menu a{
+    font-size:19px;font-weight:500;padding:16px 4px;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    color:var(--text-primary);
+  }
+  .mobile-menu .btn{margin-top:20px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:calc(var(--nav-h) + 96px) 0 100px;
+    overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute;
+    width:900px;height:900px;
+    top:-420px;right:-320px;
+    background:radial-gradient(circle,rgba(155,92,255,0.18),transparent 65%);
+    filter:blur(10px);
+    pointer-events:none;
+  }
+  .hero-glow.two{
+    top:auto;bottom:-460px;left:-360px;right:auto;
+    background:radial-gradient(circle,rgba(62,124,255,0.14),transparent 65%);
+    width:800px;height:800px;
+  }
+  .hero-grid{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 4.6vw, 3.7rem);
+    line-height:1.09;
+    margin-bottom:22px;
+  }
+  .hero h1 .accent{
+    background:var(--grad);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.sub{
+    font-size:17.5px;
+    color:var(--text-muted);
+    max-width:520px;
+    margin-bottom:34px;
+  }
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px;}
+  .hero-meta{
+    display:flex;align-items:center;gap:22px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--text-faint);
+    letter-spacing:0.04em;
+  }
+  .hero-meta .dot{width:5px;height:5px;border-radius:50%;background:var(--purple-soft);}
+
+  .hero-visual{
+    position:relative;
+    aspect-ratio:1/1;
+    border-radius:24px;
+    border:1px solid var(--glass-border);
+    background:linear-gradient(160deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01));
+    overflow:hidden;
+  }
+  #network-canvas{width:100%;height:100%;display:block;}
+  .hero-visual .term{
+    position:absolute;
+    left:18px;bottom:18px;right:18px;
+    background:rgba(6,9,20,0.82);
+    border:1px solid var(--glass-border);
+    border-radius:12px;
+    padding:16px 18px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    line-height:1.85;
+    backdrop-filter:blur(6px);
+  }
+  .term .l1{color:var(--text-faint);}
+  .term .l2{color:var(--blue-soft);}
+  .term .l3{color:var(--purple-soft);}
+  .term .l4{color:#7CFFB2;}
+  .term .caret{display:inline-block;width:7px;height:13px;background:var(--blue-soft);margin-left:4px;vertical-align:middle;animation:blink 1.1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ---------- SECTION shared ---------- */
+  section{padding:120px 0;position:relative;}
+  .section-head{max-width:640px;margin-bottom:64px;}
+  .section-head h2{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.18;}
+  .section-head p{color:var(--text-muted);font-size:16px;margin-top:16px;max-width:560px;}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--glass-border),transparent);}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 0.85fr;gap:64px;align-items:start;}
+  .about-grid p.lead{font-size:17px;color:var(--text-muted);margin-bottom:28px;}
+  .about-list{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;}
+  .about-list li{display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--text-primary);}
+  .about-list li .chip{
+    width:22px;height:22px;border-radius:6px;
+    background:var(--grad);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .about-list li .chip svg{width:12px;height:12px;stroke:#fff;}
+  .about-card{
+    border-radius:var(--radius);
+    border:1px solid var(--glass-border);
+    background:var(--glass-bg);
+    padding:26px;
+  }
+  .about-card .stat-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+  .about-card .stat-row:last-child{border-bottom:none;}
+  .about-card .stat-row .label{font-size:13px;color:var(--text-muted);}
+  .about-card .stat-row .value{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--blue-soft);}
+
+  /* ---------- SERVICES ---------- */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .card{
+    border-radius:var(--radius);
+    border:1px solid var(--glass-border);
+    background:var(--glass-bg);
+    padding:30px 26px;
+    transition:border-color .3s ease, background .3s ease, transform .3s ease;
+    position:relative;
+  }
+  .card:hover{border-color:var(--glass-border-hover);background:var(--glass-bg-hover);transform:translateY(-4px);}
+  .card .icon{
+    width:44px;height:44px;
+    border-radius:11px;
+    background:linear-gradient(160deg, rgba(62,124,255,0.16), rgba(155,92,255,0.16));
+    border:1px solid var(--glass-border);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;
+  }
+  .card .icon svg{width:21px;height:21px;stroke:var(--blue-soft);}
+  .card h3{font-size:18px;margin-bottom:10px;}
+  .card p{color:var(--text-muted);font-size:14.5px;}
+  .card .num{
+    position:absolute;top:26px;right:26px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--text-faint);
+  }
+
+  /* ---------- WHY ---------- */
+  .grid-6{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--glass-border);border:1px solid var(--glass-border);border-radius:var(--radius);overflow:hidden;}
+  .why-item{background:var(--bg-navy);padding:32px 28px;transition:background .3s ease;}
+  .why-item:hover{background:var(--bg-navy-3);}
+  .why-item .icon{width:38px;height:38px;margin-bottom:16px;border-radius:9px;background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;}
+  .why-item .icon svg{width:18px;height:18px;stroke:var(--purple-soft);}
+  .why-item h4{font-size:15.5px;margin-bottom:8px;}
+  .why-item p{font-size:13.5px;color:var(--text-muted);}
+
+  /* ---------- PROCESS ---------- */
+  .process-track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
+  .process-line{
+    position:absolute;top:26px;left:5%;right:5%;height:1px;
+    background:linear-gradient(90deg,var(--blue),var(--purple));
+    opacity:0.4;
+    z-index:0;
+  }
+  .p-step{position:relative;z-index:1;}
+  .p-step .p-num{
+    width:52px;height:52px;
+    border-radius:50%;
+    background:var(--bg-navy);
+    border:1px solid var(--glass-border-hover);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;color:var(--blue-soft);
+    margin-bottom:22px;
+    box-shadow:0 0 0 6px var(--bg-void);
+  }
+  .p-step h4{font-size:16px;margin-bottom:8px;}
+  .p-step p{font-size:13.5px;color:var(--text-muted);}
+
+  /* ---------- PORTFOLIO ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px;}
+  .filter-btn{
+    padding:9px 18px;border-radius:999px;
+    border:1px solid var(--glass-border);
+    background:transparent;
+    color:var(--text-muted);
+    font-size:13.5px;font-weight:500;
+    transition:all .25s ease;
+  }
+  .filter-btn:hover{color:#fff;border-color:var(--glass-border-hover);}
+  .filter-btn.active{background:var(--grad);color:#fff;border-color:transparent;}
+  .port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .port-card{
+    border-radius:var(--radius);
+    border:1px solid var(--glass-border);
+    background:var(--glass-bg);
+    overflow:hidden;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .port-card:hover{transform:translateY(-4px);border-color:var(--glass-border-hover);}
+  .port-thumb{
+    height:150px;
+    position:relative;
+    background:linear-gradient(135deg, rgba(62,124,255,0.22), rgba(155,92,255,0.22));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .port-thumb::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 10px);
+  }
+  .port-thumb span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:0.08em;
+    color:rgba(255,255,255,0.65);
+    text-transform:uppercase;
+    z-index:1;
+    border:1px solid rgba(255,255,255,0.25);
+    padding:4px 10px;border-radius:999px;
+    background:rgba(6,9,20,0.35);
+  }
+  .port-body{padding:22px 22px 24px;}
+  .port-cat{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue-soft);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;display:block;}
+  .port-body h4{font-size:16px;margin-bottom:6px;}
+  .port-body p{font-size:13.5px;color:var(--text-muted);}
+  .port-card[hidden]{display:none;}
+
+  /* ---------- TECHNOLOGY ---------- */
+  .tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .tech-col h4{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--text-faint);margin-bottom:18px;font-weight:500;
+  }
+  .tech-badges{display:flex;flex-wrap:wrap;gap:9px;}
+  .badge{
+    padding:8px 14px;
+    border-radius:999px;
+    border:1px solid var(--glass-border);
+    background:var(--glass-bg);
+    font-size:13px;color:var(--text-primary);
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .badge:hover{border-color:var(--glass-border-hover);background:var(--glass-bg-hover);}
+
+  /* ---------- CTA BANNER ---------- */
+  .cta-banner{
+    border-radius:24px;
+    border:1px solid var(--glass-border);
+    padding:64px 56px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(160deg, rgba(62,124,255,0.1), rgba(155,92,255,0.1));
+  }
+  .cta-banner::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 20%, rgba(155,92,255,0.25), transparent 55%);
+  }
+  .cta-banner h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:16px;position:relative;}
+  .cta-banner p{color:var(--text-muted);font-size:16.5px;max-width:480px;margin:0 auto 32px;position:relative;}
+  .cta-banner .btn{position:relative;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:56px;}
+  .founder-card{
+    border-radius:var(--radius);
+    border:1px solid var(--glass-border);
+    background:var(--glass-bg);
+    padding:32px;
+  }
+  .founder-avatar{
+    width:64px;height:64px;border-radius:50%;
+    background:var(--grad);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#fff;
+    margin-bottom:20px;
+  }
+  .founder-card h3{font-size:19px;margin-bottom:4px;}
+  .founder-card .role{font-size:13.5px;color:var(--text-muted);margin-bottom:24px;}
+  .contact-line{
+    display:flex;align-items:center;gap:12px;
+    padding:14px 0;border-top:1px solid rgba(255,255,255,0.07);
+    font-size:14.5px;
+  }
+  .contact-line .icon{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .contact-line .icon svg{width:15px;height:15px;stroke:var(--blue-soft);}
+  .contact-line a:hover{color:var(--blue-soft);}
+
+  .form-card{
+    border-radius:var(--radius);
+    border:1px solid var(--glass-border);
+    background:var(--glass-bg);
+    padding:36px;
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+  .field label{font-size:13px;color:var(--text-muted);font-weight:500;}
+  .field input,.field select,.field textarea{
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius-sm);
+    padding:12px 14px;
+    color:var(--text-primary);
+    font-size:14.5px;font-family:inherit;
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .field textarea{resize:vertical;min-height:110px;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue-soft);background:rgba(255,255,255,0.05);}
+  .field input::placeholder,.field textarea::placeholder{color:var(--text-faint);}
+  .form-card .btn{width:100%;margin-top:6px;}
+  .form-success{
+    display:none;
+    align-items:center;gap:12px;
+    background:rgba(62,255,150,0.08);
+    border:1px solid rgba(62,255,150,0.25);
+    color:#8CFFC0;
+    padding:14px 18px;border-radius:var(--radius-sm);
+    font-size:14px;margin-top:16px;
+  }
+  .form-success.show{display:flex;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--glass-border);padding:64px 0 32px;}
+  .footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;margin-bottom:48px;}
+  .footer-tag{color:var(--text-muted);font-size:14.5px;max-width:340px;margin-top:12px;}
+  .footer-links{display:flex;gap:30px;flex-wrap:wrap;}
+  .footer-links a{font-size:14px;color:var(--text-muted);transition:color .2s ease;}
+  .footer-links a:hover{color:#fff;}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    padding-top:28px;border-top:1px solid rgba(255,255,255,0.06);
+    font-size:12.5px;color:var(--text-faint);
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    nav.links, .nav-cta{display:none;}
+    .burger{display:flex;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{max-width:520px;margin:0 auto;order:-1;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-list{grid-template-columns:1fr 1fr;}
+    .grid-3{grid-template-columns:repeat(2,1fr);}
+    .grid-6{grid-template-columns:repeat(2,1fr);}
+    .process-track{grid-template-columns:repeat(2,1fr);row-gap:36px;}
+    .process-line{display:none;}
+    .port-grid{grid-template-columns:repeat(2,1fr);}
+    .tech-grid{grid-template-columns:repeat(2,1fr);row-gap:32px;}
+    .contact-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+  }
+  @media (max-width:640px){
+    section{padding:80px 0;}
+    .hero{padding:calc(var(--nav-h) + 56px) 0 64px;}
+    .hero-ctas{flex-direction:column;align-items:stretch;}
+    .hero-ctas .btn{width:100%;}
+    .grid-3{grid-template-columns:1fr;}
+    .grid-6{grid-template-columns:1fr;}
+    .process-track{grid-template-columns:1fr;}
+    .port-grid{grid-template-columns:1fr;}
+    .tech-grid{grid-template-columns:1fr 1fr;}
+    .cta-banner{padding:48px 24px;}
+    .footer-top{flex-direction:column;}
+    .about-list{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="nav-inner">
+    <a href="#top" class="logo"><span class="mark">Asrin</span><span class="tag">Technology Studio</span></a>
+    <nav class="links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#technology">Technology</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary">Start a Project</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#technology">Technology</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="btn btn-primary">Start a Project</a>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-glow two" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">// technology studio</p>
+        <h1>Building Digital Solutions That <span class="accent">Power Your Business</span></h1>
+        <p class="sub">From powerful web and mobile applications to reliable servers and cloud solutions, we build scalable technology designed around your business.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">Start Your Project</a>
+          <a href="#services" class="btn btn-ghost">Explore Our Services</a>
+        </div>
+        <div class="hero-meta">
+          <span>01 IDEA</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>05 LAUNCH</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>100% CUSTOM BUILT</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <canvas id="network-canvas" aria-hidden="true"></canvas>
+        <div class="term" aria-hidden="true">
+          <div class="l1">$ asrin deploy --env production</div>
+          <div class="l2">› building application bundle...</div>
+          <div class="l3">› provisioning cloud infrastructure...</div>
+          <div class="l4">✓ deployed successfully<span class="caret"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="divider"></div></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <p class="eyebrow">// 01 — about</p>
+        <h2 class="section-head" style="margin-bottom:24px;">Turning Ideas Into Powerful Digital Products</h2>
+        <p class="lead">Asrin helps startups, businesses and organizations transform ideas into modern digital products. We design and build custom applications, business websites, backend systems and infrastructure that are engineered to grow with you — not just launch and stall.</p>
+        <p class="lead" style="margin-bottom:32px;">Every engagement starts with your business goals, not a template. The result is technology that fits the way you actually operate, built on architecture that scales as your user base and requirements grow.</p>
+        <ul class="about-list">
+          <li><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Custom-built solutions</li>
+          <li><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Scalable architecture</li>
+          <li><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Modern technologies</li>
+          <li><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Reliable deployment</li>
+          <li><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Business-focused development</li>
+        </ul>
+      </div>
+      <div class="about-card reveal">
+        <div class="stat-row"><span class="label">Discovery to launch</span><span class="value">5-step process</span></div>
+        <div class="stat-row"><span class="label">Architecture</span><span class="value">Built to scale</span></div>
+        <div class="stat-row"><span class="label">Deployment</span><span class="value">Cloud &amp; servers</span></div>
+        <div class="stat-row"><span class="label">Support</span><span class="value">Ongoing &amp; direct</span></div>
+        <div class="stat-row"><span class="label">Founder-led</span><span class="value">Aravind Kumar V</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">// 02 — services</p>
+        <h2>Everything You Need To Build &amp; Scale</h2>
+        <p>End-to-end technology services covering the full lifecycle of a digital product — from first line of code to production infrastructure.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card reveal"><span class="num">01</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Z"/><path d="M3 9h18M9 21V9"/></svg></div>
+          <h3>Web Development</h3>
+          <p>Modern, responsive and high-performance business websites and web applications.</p>
+        </div>
+        <div class="card reveal"><span class="num">02</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <h3>Mobile App Development</h3>
+          <p>Custom Android and iOS applications designed for performance and usability.</p>
+        </div>
+        <div class="card reveal"><span class="num">03</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <h3>Software Development</h3>
+          <p>Tailored software solutions built according to specific business requirements.</p>
+        </div>
+        <div class="card reveal"><span class="num">04</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></div>
+          <h3>Server &amp; Cloud Solutions</h3>
+          <p>Server setup, deployment, hosting, cloud infrastructure and backend configuration.</p>
+        </div>
+        <div class="card reveal"><span class="num">05</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
+          <h3>API &amp; Backend Development</h3>
+          <p>Secure and scalable APIs, databases and backend systems.</p>
+        </div>
+        <div class="card reveal"><span class="num">06</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6M6 20v-10M18 20v-4"/><path d="M2 20h20"/></svg></div>
+          <h3>Maintenance &amp; Support</h3>
+          <p>Continuous updates, monitoring, optimization and technical support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">// 03 — why asrin</p>
+        <h2>Technology Built Around Your Business</h2>
+        <p>We don't sell one-size-fits-all packages. Every decision — from architecture to deployment — is made around what your business actually needs.</p>
+      </div>
+      <div class="grid-6 reveal">
+        <div class="why-item">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20l9-5-9-5-9 5 9 5Z"/><path d="M3 9l9 5 9-5-9-5-9 5Z"/></svg></div>
+          <h4>Custom Solutions</h4>
+          <p>Every product is designed around your specific workflow, not a fixed template.</p>
+        </div>
+        <div class="why-item">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-4"/></svg></div>
+          <h4>Scalable Technology</h4>
+          <p>Architecture built to handle growth in users, data and complexity.</p>
+        </div>
+        <div class="why-item">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h4>Modern Development</h4>
+          <p>Current frameworks and practices, not legacy patterns.</p>
+        </div>
+        <div class="why-item">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></div>
+          <h4>Secure Architecture</h4>
+          <p>Security considered at every layer, from database to deployment.</p>
+        </div>
+        <div class="why-item">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h8l-1 8 11-14h-8l1-6Z"/></svg></div>
+          <h4>Performance Focused</h4>
+          <p>Fast load times and efficient systems, tested under real usage.</p>
+        </div>
+        <div class="why-item">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z"/></svg></div>
+          <h4>Dedicated Support</h4>
+          <p>Direct access to the team that builds your product — no ticket queues.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">// 04 — process</p>
+        <h2>A Clear Path From Idea To Launch</h2>
+        <p>A structured five-step process that keeps every project transparent, on track and aligned with your goals.</p>
+      </div>
+      <div class="process-track reveal">
+        <div class="process-line" aria-hidden="true"></div>
+        <div class="p-step"><div class="p-num">01</div><h4>Discover</h4><p>Understand the client's idea and requirements.</p></div>
+        <div class="p-step"><div class="p-num">02</div><h4>Plan</h4><p>Create the technology strategy, architecture and project roadmap.</p></div>
+        <div class="p-step"><div class="p-num">03</div><h4>Design</h4><p>Build an intuitive and modern user experience.</p></div>
+        <div class="p-step"><div class="p-num">04</div><h4>Develop</h4><p>Develop, integrate and test the complete solution.</p></div>
+        <div class="p-step"><div class="p-num">05</div><h4>Deploy &amp; Support</h4><p>Launch the product and provide ongoing technical support.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">// 05 — portfolio</p>
+        <h2>Selected Work</h2>
+        <p>A preview of the kind of products we build. Case studies are added as projects launch.</p>
+      </div>
+      <div class="filters reveal" role="tablist" aria-label="Filter projects by category">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web Applications</button>
+        <button class="filter-btn" data-filter="mobile">Mobile Applications</button>
+        <button class="filter-btn" data-filter="business">Business Websites</button>
+        <button class="filter-btn" data-filter="cloud">Cloud &amp; Server Solutions</button>
+      </div>
+      <div class="port-grid reveal" id="port-grid">
+        <div class="port-card" data-cat="web">
+          <div class="port-thumb"><span>Case study coming soon</span></div>
+          <div class="port-body"><span class="port-cat">Web Application</span><h4>Operations Dashboard</h4><p>Internal tooling platform for real-time business data.</p></div>
+        </div>
+        <div class="port-card" data-cat="mobile">
+          <div class="port-thumb"><span>Case study coming soon</span></div>
+          <div class="port-body"><span class="port-cat">Mobile Application</span><h4>Customer Loyalty App</h4><p>Cross-platform app with rewards and order tracking.</p></div>
+        </div>
+        <div class="port-card" data-cat="business">
+          <div class="port-thumb"><span>Case study coming soon</span></div>
+          <div class="port-body"><span class="port-cat">Business Website</span><h4>Corporate Presence Site</h4><p>Brand-forward website built for lead generation.</p></div>
+        </div>
+        <div class="port-card" data-cat="cloud">
+          <div class="port-thumb"><span>Case study coming soon</span></div>
+          <div class="port-body"><span class="port-cat">Cloud &amp; Server Solutions</span><h4>Infrastructure Migration</h4><p>Zero-downtime migration to scalable cloud hosting.</p></div>
+        </div>
+        <div class="port-card" data-cat="web">
+          <div class="port-thumb"><span>Case study coming soon</span></div>
+          <div class="port-body"><span class="port-cat">Web Application</span><h4>Booking Platform</h4><p>Multi-tenant scheduling system with live availability.</p></div>
+        </div>
+        <div class="port-card" data-cat="mobile">
+          <div class="port-thumb"><span>Case study coming soon</span></div>
+          <div class="port-body"><span class="port-cat">Mobile Application</span><h4>Field Service App</h4><p>Offline-ready mobile app for on-site technical teams.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY -->
+  <section id="technology">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">// 06 — stack</p>
+        <h2>Technologies We Work With</h2>
+        <p>A modern, production-proven stack chosen for reliability, performance and long-term maintainability.</p>
+      </div>
+      <div class="tech-grid reveal">
+        <div class="tech-col">
+          <h4>Frontend</h4>
+          <div class="tech-badges">
+            <span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span><span class="badge">React</span>
+          </div>
+        </div>
+        <div class="tech-col">
+          <h4>Backend</h4>
+          <div class="tech-badges">
+            <span class="badge">Node.js</span><span class="badge">Python</span><span class="badge">Express</span>
+          </div>
+        </div>
+        <div class="tech-col">
+          <h4>Database</h4>
+          <div class="tech-badges">
+            <span class="badge">MySQL</span><span class="badge">MongoDB</span><span class="badge">PostgreSQL</span>
+          </div>
+        </div>
+        <div class="tech-col">
+          <h4>Infrastructure</h4>
+          <div class="tech-badges">
+            <span class="badge">Linux</span><span class="badge">Cloud</span><span class="badge">Servers</span><span class="badge">APIs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section>
+    <div class="wrap">
+      <div class="cta-banner reveal">
+        <h2>Have an Idea? Let's Build It.</h2>
+        <p>Tell us about your project and let's turn your idea into a powerful digital solution.</p>
+        <a href="#contact" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">// 07 — contact</p>
+        <h2>Let's Talk About Your Project</h2>
+        <p>Reach out directly or send a quick project brief — we'll get back to you personally.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="founder-card reveal">
+          <div class="founder-avatar">AK</div>
+          <h3>Aravind Kumar V</h3>
+          <p class="role">Founder, Asrin</p>
+          <div class="contact-line">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.35 1.9.66 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.31 1.85.53 2.81.66A2 2 0 0 1 22 16.92Z"/></svg></span>
+            <a href="tel:+919626065414">+91 96260 65414</a>
+          </div>
+          <div class="contact-line">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4Z"/><path d="m22 6-10 7L2 6"/></svg></span>
+            <a href="mailto:aravindkumar.cy@gmail.com">aravindkumar.cy@gmail.com</a>
+          </div>
+        </div>
+
+        <form class="form-card reveal" id="enquiry-form">
+          <div class="form-row">
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input type="text" id="f-name" name="name" placeholder="Your full name" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input type="email" id="f-email" name="email" placeholder="you@company.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-phone">Phone</label>
+              <input type="tel" id="f-phone" name="phone" placeholder="Your phone number" required>
+            </div>
+            <div class="field">
+              <label for="f-company">Company (optional)</label>
+              <input type="text" id="f-company" name="company" placeholder="Company name">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-type">Project Type</label>
+            <select id="f-type" name="project_type" required>
+              <option value="" disabled selected>Select a project type</option>
+              <option>Web Application</option>
+              <option>Mobile Application</option>
+              <option>Business Website</option>
+              <option>Custom Software</option>
+              <option>Server &amp; Cloud Setup</option>
+              <option>API &amp; Backend Development</option>
+              <option>Maintenance &amp; Support</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-desc">Project Description</label>
+            <textarea id="f-desc" name="description" placeholder="Tell us a bit about what you're looking to build..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Enquiry</button>
+          <div class="form-success" id="form-success" role="status">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Thanks — your enquiry has been received. We'll be in touch shortly.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a href="#top" class="logo"><span class="mark">Asrin</span></a>
+        <p class="footer-tag">Building Digital Solutions. Empowering Businesses.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Asrin. All Rights Reserved.</span>
+      <span>Founded by Aravind Kumar V</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header background on scroll
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  burger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded', false);
+  }));
+
+  // Reveal on scroll
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealEls = document.querySelectorAll('.reveal');
+  if (reduceMotion) {
+    revealEls.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  // Portfolio filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const portCards = document.querySelectorAll('.port-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      portCards.forEach(card => {
+        card.hidden = !(filter === 'all' || card.dataset.cat === filter);
+      });
+    });
+  });
+
+  // Contact form (client-side only)
+  const form = document.getElementById('enquiry-form');
+  const success = document.getElementById('form-success');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    success.classList.add('show');
+    form.reset();
+    setTimeout(() => success.classList.remove('show'), 6000);
+  });
+
+  // Hero network canvas
+  (function () {
+    const canvas = document.getElementById('network-canvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, dpr;
+    let nodes = [];
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initNodes() {
+      const count = Math.max(18, Math.floor((w * h) / 16000));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 1.6 + 1
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      const maxDist = Math.min(w, h) * 0.32;
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDist) {
+            const alpha = (1 - dist / maxDist) * 0.35;
+            const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+            grad.addColorStop(0, `rgba(62,124,255,${alpha})`);
+            grad.addColorStop(1, `rgba(155,92,255,${alpha})`);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      nodes.forEach(n => {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(150,170,255,0.85)';
+        ctx.fill();
+
+        if (!reduceMotion) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+        }
+      });
+    }
+
+    function loop() {
+      draw();
+      if (!reduceMotion) requestAnimationFrame(loop);
+    }
+
+    function setup() {
+      resize();
+      initNodes();
+      draw();
+      if (!reduceMotion) requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('resize', () => { resize(); initNodes(); if (reduceMotion) draw(); }, { passive: true });
+    setup();
+  })();
+</script>
+
+</body>
+</html>
